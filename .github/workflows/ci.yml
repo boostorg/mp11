@@ -168,9 +168,6 @@ jobs:
             os: ubuntu-latest
             install: clang-22
           - toolset: clang
-            os: macos-14
-            cxxstd: "03,11,14,17,20,2b"
-          - toolset: clang
             os: macos-15
             cxxstd: "03,11,14,17,20,23,2c"
           - toolset: clang
@@ -179,11 +176,7 @@ jobs:
 
     runs-on: ${{matrix.os}}
 
-    container:
-      image: ${{matrix.container}}
-      volumes:
-        - /node20217:/node20217:rw,rshared
-        - ${{ startsWith(matrix.container, 'ubuntu:1') && '/node20217:/__e/node20:ro,rshared' || ' ' }}
+    container: ${{matrix.container}}
 
     defaults:
       run:
@@ -194,16 +187,9 @@ jobs:
         if: matrix.container
         run: |
           apt-get update
-          apt-get -y install sudo python3 git g++ curl xz-utils
+          apt-get -y install sudo python3 git g++
 
-      - name: Install nodejs20glibc2.17
-        if: ${{ startsWith( matrix.container, 'ubuntu:1' ) }}
-        run: |
-          curl -LO https://archives.boost.io/misc/node/node-v20.9.0-linux-x64-glibc-217.tar.xz
-          tar -xf node-v20.9.0-linux-x64-glibc-217.tar.xz --strip-components 1 -C /node20217
-          ldd /__e/node20/bin/node
-
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -268,7 +254,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
@@ -305,14 +291,14 @@ jobs:
         include:
           - os: ubuntu-22.04
           - os: ubuntu-24.04
-          - os: macos-14
+          - os: ubuntu-26.04
           - os: macos-15
           - os: macos-26
 
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -353,14 +339,14 @@ jobs:
         include:
           - os: ubuntu-22.04
           - os: ubuntu-24.04
-          - os: macos-14
+          - os: ubuntu-26.04
           - os: macos-15
           - os: macos-26
 
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -411,14 +397,14 @@ jobs:
         include:
           - os: ubuntu-22.04
           - os: ubuntu-24.04
-          - os: macos-14
+          - os: ubuntu-26.04
           - os: macos-15
           - os: macos-26
 
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -467,14 +453,14 @@ jobs:
         include:
           - os: ubuntu-22.04
           - os: ubuntu-24.04
-          - os: macos-14
+          - os: ubuntu-26.04
           - os: macos-15
           - os: macos-26
 
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -495,14 +481,14 @@ jobs:
         include:
           - os: ubuntu-22.04
           - os: ubuntu-24.04
-          - os: macos-14
+          - os: ubuntu-26.04
           - os: macos-15
           - os: macos-26
 
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -532,14 +518,14 @@ jobs:
         include:
           - os: ubuntu-22.04
           - os: ubuntu-24.04
-          - os: macos-14
+          - os: ubuntu-26.04
           - os: macos-15
           - os: macos-26
 
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -564,9 +550,9 @@ jobs:
     runs-on: ubuntu-22.04
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: Jimver/cuda-toolkit@v0.2.35
+      - uses: Jimver/cuda-toolkit@v0.2.36
         with:
           cuda: '11.7.1'
           linux-local-args: '["--toolkit"]'
@@ -601,13 +587,14 @@ jobs:
           nvcc -x cu -I ./include -I ../assert/include -I ../config/include -I ../core/include -std=c++17 -c test/mp_count_if.cpp
 
   cuda-windows:
-    runs-on: windows-2025
+    runs-on: windows-2022
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: Jimver/cuda-toolkit@v0.2.35
+      - uses: Jimver/cuda-toolkit@v0.2.36
         with:
+          cuda: '13.3.1'
           use-local-cache: false
           use-github-cache: false
 
@@ -621,7 +608,7 @@ jobs:
       - name: Run Tests
         shell: cmd
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           nvcc -x cu -I ./include -I ../assert/include -I ../config/include -I ../core/include -c test/mp11.cpp || exit /b
           nvcc -x cu -I ./include -I ../assert/include -I ../config/include -I ../core/include -c test/mp_all.cpp || exit /b
           nvcc -x cu -I ./include -I ../assert/include -I ../config/include -I ../core/include -c test/mp_any.cpp || exit /b
@@ -638,7 +625,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
@@ -686,7 +673,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
@@ -752,7 +739,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
