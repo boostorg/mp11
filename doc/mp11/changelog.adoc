@@ -1,14 +1,15 @@
 ////
-Copyright 2019-2025 Peter Dimov
-
+Copyright 2019-2026 Peter Dimov
 Distributed under the Boost Software License, Version 1.0.
-
-See accompanying file LICENSE_1_0.txt or copy at
-http://www.boost.org/LICENSE_1_0.txt
+https://www.boost.org/LICENSE_1_0.txt
 ////
 
 [#changelog]
 # Revision History
+
+## Changes in 1.94.0
+
+* Added `mp_set_find` (Roland Schulz)
 
 ## Changes in 1.92.0
 

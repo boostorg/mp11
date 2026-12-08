@@ -1,10 +1,7 @@
 ////
-Copyright 2017 Peter Dimov
-
+Copyright 2017, 2026 Peter Dimov
 Distributed under the Boost Software License, Version 1.0.
-
-See accompanying file LICENSE_1_0.txt or copy at
-http://www.boost.org/LICENSE_1_0.txt
+https://www.boost.org/LICENSE_1_0.txt
 ////
 
 [#set]
@@ -26,6 +23,13 @@ A set is a list whose elements are unique.
     template<class S, class V> using mp_set_contains = /*...*/;
 
 `mp_set_contains<S, V>` is `mp_true` if the type `V` is an element of the set `S`, `mp_false` otherwise.
+
+## mp_set_find<S, V>
+
+    template<class S, class V> using mp_set_find = /*...*/;
+
+`mp_set_find<S, V>`, the set equivalent of `mp_find`, returns `mp_size_t<I>`, where `I` is the zero-based index of the element `V` in `S`.
+If `V` is not in `S`, it returns `mp_size<S>`.
 
 ## mp_set_push_back<S, T...>
 
