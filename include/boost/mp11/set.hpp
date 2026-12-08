@@ -1,22 +1,22 @@
 #ifndef BOOST_MP11_SET_HPP_INCLUDED
 #define BOOST_MP11_SET_HPP_INCLUDED
 
-// Copyright 2015, 2019, 2024 Peter Dimov.
-//
+// Copyright 2015, 2019, 2024, 2026 Peter Dimov
 // Distributed under the Boost Software License, Version 1.0.
-//
-// See accompanying file LICENSE_1_0.txt or copy at
-// http://www.boost.org/LICENSE_1_0.txt
+// https://www.boost.org/LICENSE_1_0.txt
 
-#include <boost/mp11/utility.hpp>
-#include <boost/mp11/function.hpp>
-#include <boost/mp11/detail/config.hpp>
 #include <boost/mp11/detail/mp_list.hpp>
 #include <boost/mp11/detail/mp_append.hpp>
 #include <boost/mp11/detail/mp_copy_if.hpp>
 #include <boost/mp11/detail/mp_fold.hpp>
 #include <boost/mp11/detail/mp_remove_if.hpp>
 #include <boost/mp11/detail/mp_is_list.hpp>
+#include <boost/mp11/detail/mp_transform.hpp>
+#include <boost/mp11/detail/mp_iota.hpp>
+#include <boost/mp11/detail/mp_map_find.hpp>
+#include <boost/mp11/detail/config.hpp>
+#include <boost/mp11/utility.hpp>
+#include <boost/mp11/function.hpp>
 #include <type_traits>
 
 namespace boost
@@ -213,6 +213,16 @@ template<class... S> struct in_any_set
 } // namespace detail
 
 template<class L, class... S> using mp_set_difference = mp_if< mp_all<mp_is_list<S>...>, mp_remove_if_q<L, detail::in_any_set<S...>> >;
+
+// mp_set_find<S, V>
+namespace detail
+{
+
+template<class L> using mp_add_indices = mp_transform< mp_list, L, mp_iota<mp_size<L>> >;
+
+} // namespace detail
+
+template<class S, class V> using mp_set_find = mp_eval_or< mp_size<S>, mp_second, mp_map_find<detail::mp_add_indices<S>, V> >;
 
 } // namespace mp11
 } // namespace boost
