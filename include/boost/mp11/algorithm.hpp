@@ -1,13 +1,11 @@
 #ifndef BOOST_MP11_ALGORITHM_HPP_INCLUDED
 #define BOOST_MP11_ALGORITHM_HPP_INCLUDED
 
-//  Copyright 2015-2026 Peter Dimov
-//
-//  Distributed under the Boost Software License, Version 1.0.
-//
-//  See accompanying file LICENSE_1_0.txt or copy at
-//  http://www.boost.org/LICENSE_1_0.txt
+// Copyright 2015-2026 Peter Dimov
+// Distributed under the Boost Software License, Version 1.0.
+// https://www.boost.org/LICENSE_1_0.txt
 
+#include <boost/mp11/detail/mp_iota.hpp>
 #include <boost/mp11/detail/mp_transform.hpp>
 #include <boost/mp11/detail/mp_count.hpp>
 #include <boost/mp11/detail/mp_plus.hpp>
@@ -227,28 +225,8 @@ template<class L, std::size_t N> using mp_drop_c = mp_assign<L, typename detail:
 template<class L, class N> using mp_drop = mp_drop_c<L, std::size_t{ N::value }>;
 
 // mp_from_sequence<S, F>
-namespace detail
-{
-
-template<class S, class F, bool Z> struct mp_from_sequence_impl;
-
-template<template<class T, T... I> class S, class U, U... J, class F> struct mp_from_sequence_impl<S<U, J...>, F, false>
-{
-    using type = mp_list_c<U, (F::value + J)...>;
-};
-
-template<template<class T, T... I> class S, class U, U... J, class F> struct mp_from_sequence_impl<S<U, J...>, F, true>
-{
-    using type = mp_list_c<U, J...>;
-};
-
-} // namespace detail
-
-template<class S, class F = mp_int<0>> using mp_from_sequence = typename detail::mp_from_sequence_impl<S, F, (F::value == 0)>::type;
-
 // mp_iota(_c)<N, F>
-template<std::size_t N, std::size_t F = 0> using mp_iota_c = mp_from_sequence<make_index_sequence<N>, mp_size_t<F>>;
-template<class N, class F = mp_int<0>> using mp_iota = mp_from_sequence<make_integer_sequence<typename std::remove_const<decltype(N::value)>::type, N::value>, F>;
+//   in detail/mp_iota.hpp
 
 // mp_at(_c)<L, I>
 namespace detail

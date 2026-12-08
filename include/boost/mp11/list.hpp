@@ -30,10 +30,8 @@ namespace mp11
 {
 
 // mp_list<T...>
-//   in detail/mp_list.hpp
-
 // mp_list_c<T, I...>
-template<class T, T... I> using mp_list_c = mp_list<std::integral_constant<T, I>...>;
+//   in detail/mp_list.hpp
 
 // mp_list_v<A...>
 //   in detail/mp_list_v.hpp
