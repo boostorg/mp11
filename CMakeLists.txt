@@ -1,8 +1,8 @@
-# Copyright 2018, 2019 Peter Dimov
+# Copyright 2018, 2019, 2026 Peter Dimov
 # Distributed under the Boost Software License, Version 1.0.
 # See accompanying file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt
 
-cmake_minimum_required(VERSION 3.5...3.16)
+cmake_minimum_required(VERSION 3.14...4.5)
 
 project(boost_mp11 VERSION 1.93.0 LANGUAGES CXX)
 
@@ -10,24 +10,18 @@ add_library(boost_mp11 INTERFACE)
 add_library(Boost::mp11 ALIAS boost_mp11)
 
 target_include_directories(boost_mp11 INTERFACE include)
-target_compile_features(boost_mp11 INTERFACE cxx_alias_templates cxx_variadic_templates cxx_decltype)
+target_compile_features(boost_mp11 INTERFACE cxx_std_11)
 
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
 
-  # Fetch support files
+  # Fetch CMake support files
 
-  message(STATUS "Fetching BoostFetch.cmake")
+  include(FetchContent)
 
-  file(DOWNLOAD
-    "https://raw.githubusercontent.com/boostorg/cmake/develop/include/BoostFetch.cmake"
-    "${CMAKE_BINARY_DIR}/fetch_and_include/BoostFetch.cmake"
-  )
+  set(boost_git_tag "develop")
 
-  include("${CMAKE_BINARY_DIR}/fetch_and_include/BoostFetch.cmake")
-
-  boost_fetch(boostorg/cmake TAG develop NO_ADD_SUBDIR)
-
-  FetchContent_GetProperties(boostorg_cmake)
+  FetchContent_Declare(boostorg_cmake QUIET GIT_REPOSITORY "https://github.com/boostorg/cmake" GIT_TAG ${boost_git_tag} GIT_SHALLOW 1)
+  FetchContent_MakeAvailable(boostorg_cmake)
 
   list(APPEND CMAKE_MODULE_PATH ${boostorg_cmake_SOURCE_DIR}/include)
 
@@ -36,14 +30,16 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
   option(BUILD_TESTING "Build the tests." OFF)
   include(CTest)
 
+  FetchContent_Declare(boostorg_assert QUIET GIT_REPOSITORY "https://github.com/boostorg/assert" GIT_TAG ${boost_git_tag} GIT_SHALLOW 1)
+  FetchContent_Declare(boostorg_config QUIET GIT_REPOSITORY "https://github.com/boostorg/config" GIT_TAG ${boost_git_tag} GIT_SHALLOW 1)
+  FetchContent_Declare(boostorg_core QUIET GIT_REPOSITORY "https://github.com/boostorg/core" GIT_TAG ${boost_git_tag} GIT_SHALLOW 1)
+  FetchContent_Declare(boostorg_throw_exception QUIET GIT_REPOSITORY "https://github.com/boostorg/throw_exception" GIT_TAG ${boost_git_tag} GIT_SHALLOW 1)
+
   if(BUILD_TESTING)
 
     set(BUILD_TESTING OFF) # hide cache variable
 
-    boost_fetch(boostorg/assert TAG develop EXCLUDE_FROM_ALL)
-    boost_fetch(boostorg/config TAG develop EXCLUDE_FROM_ALL)
-    boost_fetch(boostorg/core TAG develop EXCLUDE_FROM_ALL)
-    boost_fetch(boostorg/throw_exception TAG develop EXCLUDE_FROM_ALL)
+    FetchContent_MakeAvailable(boostorg_assert boostorg_config boostorg_core boostorg_throw_exception)
 
     unset(BUILD_TESTING)
 
