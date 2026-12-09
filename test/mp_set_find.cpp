@@ -24,35 +24,35 @@ int main()
     {
         using L1 = mp_list<>;
 
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L1, void>, mp_size_t<0>);
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L1, void>, mp_size_t<0>>));
 
         using L2 = mp_list<X1, X2, X3>;
 
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L2, void>, mp_size_t<3>);
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L2, X1>, mp_size_t<0>);
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L2, X2>, mp_size_t<1>);
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L2, X3>, mp_size_t<2>);
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L2, void>, mp_size_t<3>>));
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L2, X1>, mp_size_t<0>>));
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L2, X2>, mp_size_t<1>>));
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L2, X3>, mp_size_t<2>>));
     }
 
     {
         using L3 = std::tuple<>;
 
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L3, void>, mp_size_t<0>);
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L3, void>, mp_size_t<0>>));
 
         using L4 = std::tuple<X1, X2, X3>;
 
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L4, void>, mp_size_t<3>);
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L4, X1>, mp_size_t<0>);
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L4, X2>, mp_size_t<1>);
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L4, X3>, mp_size_t<2>);
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L4, void>, mp_size_t<3>>));
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L4, X1>, mp_size_t<0>>));
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L4, X2>, mp_size_t<1>>));
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L4, X3>, mp_size_t<2>>));
     }
 
     {
         using L5 = std::pair<X1, X2>;
 
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L5, void>, mp_size_t<2>);
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L5, X1>, mp_size_t<0>);
-        BOOST_TEST_TRAIT_SAME(mp_set_find<L5, X2>, mp_size_t<1>);
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L5, void>, mp_size_t<2>>));
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L5, X1>, mp_size_t<0>>));
+        BOOST_TEST_TRAIT_TRUE((std::is_same<mp_set_find<L5, X2>, mp_size_t<1>>));
     }
 
     {
@@ -71,7 +71,7 @@ int main()
         using L = mp_iota_c<N>;
         using R = mp_set_find<L, mp_size_t<N/2>>;
 
-        BOOST_TEST_TRAIT_SAME(R, mp_size_t<N/2>);
+        BOOST_TEST_TRAIT_TRUE((std::is_same<R, mp_size_t<N/2>>));
     }
 
     return boost::report_errors();
