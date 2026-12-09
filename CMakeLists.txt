@@ -18,7 +18,20 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
 
   include(FetchContent)
 
-  set(boost_git_tag "develop")
+  find_package(Git REQUIRED)
+
+  set(boost_git_tag "boost-${PROJECT_VERSION}")
+
+  execute_process(
+    COMMAND ${GIT_EXECUTABLE} ls-remote --exit-code "https://github.com/boostorg/boost" "${boost_git_tag}"
+    RESULT_VARIABLE ls_remote_result OUTPUT_QUIET ERROR_QUIET)
+
+  if(NOT ls_remote_result EQUAL 0)
+
+    message(STATUS "'${boost_git_tag}' is not present in 'https://github.com/boostorg/boost', using 'develop'")
+    set(boost_git_tag "develop")
+
+  endif()
 
   FetchContent_Declare(boostorg_cmake QUIET GIT_REPOSITORY "https://github.com/boostorg/cmake" GIT_TAG ${boost_git_tag} GIT_SHALLOW 1)
   FetchContent_MakeAvailable(boostorg_cmake)
