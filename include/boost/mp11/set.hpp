@@ -215,6 +215,8 @@ template<class... S> struct in_any_set
 template<class L, class... S> using mp_set_difference = mp_if< mp_all<mp_is_list<S>...>, mp_remove_if_q<L, detail::in_any_set<S...>> >;
 
 // mp_set_find<S, V>
+#if !BOOST_MP11_WORKAROUND( BOOST_MP11_MSVC, < 1910 )
+
 namespace detail
 {
 
@@ -223,6 +225,12 @@ template<class L> using mp_add_indices = mp_transform< mp_list, L, mp_iota<mp_si
 } // namespace detail
 
 template<class S, class V> using mp_set_find = mp_eval_or< mp_size<S>, mp_second, mp_map_find<detail::mp_add_indices<S>, V> >;
+
+#else
+
+template<class S, class V> using mp_set_find = mp_eval_or< mp_size<S>, mp_second, mp_map_find<mp_transform< mp_list, S, mp_iota<mp_size<S>> >, V> >;
+
+#endif
 
 } // namespace mp11
 } // namespace boost
