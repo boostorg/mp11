@@ -13,9 +13,11 @@ target_include_directories(boost_mp11 INTERFACE include)
 target_compile_features(boost_mp11 INTERFACE cxx_std_11)
 
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+
   if(CMAKE_VERSION VERSION_LESS 3.14)
     message(FATAL_ERROR "Standalone build of mp11 requires CMake 3.14+")
   endif()
+
   # Fetch CMake support files
 
   include(FetchContent)
