@@ -4,7 +4,7 @@
 
 cmake_minimum_required(VERSION 3.14...4.5)
 
-project(boost_mp11 VERSION 1.93.0 LANGUAGES CXX)
+project(boost_mp11 VERSION 1.94.0 LANGUAGES CXX)
 
 add_library(boost_mp11 INTERFACE)
 add_library(Boost::mp11 ALIAS boost_mp11)
